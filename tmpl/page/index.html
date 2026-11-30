@@ -7,7 +7,7 @@
   </section>
   <section class="section home-slogan"><h2>{{ site.strapline }}</h2><p>TeqFW gives people and coding agents explicit contracts, namespaces, and package guidance for evolving applications.</p></section>
   <section class="section">
-    <div class="section-head"><p class="eyebrow">Current platform foundation</p><h2><a href="https://github.com/teqfw/di"><code>@teqfw/di</code></a> is the foundational composition plugin.</h2><p>It provides namespace-based dependency resolution, runtime composition, and late binding. The remaining packages provide complementary infrastructure.</p></div>
+    <div class="section-head"><p class="eyebrow">Current platform foundation</p><h2><a href="https://github.com/teqfw/di"><code>@teqfw/di</code></a> is the foundational composition plugin.</h2><p>It provides namespace-based dependency resolution, runtime composition, and late binding. It is the only required package; hosts select other packages as needed.</p></div>
     <div class="card-grid">
       {% for package in platform %}<article class="card"><h3><a href="{{ package.repository }}"><code>{{ package.name }}</code></a></h3><p>{{ package.role }}</p></article>{% endfor %}
     </div>

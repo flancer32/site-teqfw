@@ -16,7 +16,7 @@ Tequila Framework (TeqFW) is an open-source JavaScript platform for building and
 Start with the [public TeqFW platform Agent Skill on npm](https://www.npmjs.com/package/@flancer32/skill-teqfw-platform). For version-matched package guidance, install the relevant package and let the host project control skill discovery. For a root-level `.agents/skills/` catalog, a host can mount a skill with a relative symlink, for example:
 
 ```bash
-npm install --save-dev @teqfw/di
+npm install @teqfw/di
 mkdir -p .agents/skills
 ln -s ../../node_modules/@teqfw/di/skills/teqfw-di .agents/skills/teqfw-di
 ```
