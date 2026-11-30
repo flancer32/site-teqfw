@@ -100,8 +100,8 @@ jobs:
 
             # Preserve locally queued agent messages across release replacement.
             if [ -d prod.old/var/msg ]; then
-              mkdir -p prod.new/var
-              cp -a prod.old/var/msg prod.new/var/msg
+              mkdir -p prod/var
+              cp -a prod.old/var/msg prod/var/msg
             fi
 
             # Start cluster (4 workers)

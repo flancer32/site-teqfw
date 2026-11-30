@@ -1,43 +1,40 @@
 # TeqFW
 
-> Tequila Framework (TeqFW) is an evolving modular JavaScript platform for web applications: Enterprise architecture. Vanilla JavaScript.
+> Tequila Framework (TeqFW) is an open-source JavaScript platform for building and evolving modular web applications with AI coding agents under human direction.
 
-TeqFW composes applications at runtime through explicit namespaces, declared dependencies, late binding, and reusable plugins. It is a platform, not only a DI container: `@teqfw/di` is foundational and the other core packages provide complementary infrastructure. TeqFW is not an AI-agent framework; agent-readiness is a secondary benefit of explicit architecture and package contracts. ADSM is related methodology, not part of the TeqFW product. Showcase software demonstrates composition and reuse, not universal architectural superiority.
+**Human-governed. Agent-built. Agent-ready.** Alex Gusev is the sole human creator and architectural governor. Codex agents write and maintain TeqFW code under his direction. Agent Skills support development and are not required by deployed applications. [Alex's website](https://wiredgeese.com/).
+
+TeqFW composes applications through explicit namespaces, declared dependencies, runtime resolution, late binding, and reusable plugins. `@teqfw/di` is the required platform foundation; hosts choose the other packages as needed. TeqFW is a small and evolving platform, not a claim of universal applicability or completeness. ADSM is related methodology, not part of the TeqFW product.
 
 ## Start here
 
-- [TeqFW overview](https://teqfw.com/index.md) — identity, positioning, platform foundation, and composition.
-- [Platform agent guide](https://teqfw.com/agent-guide.md) — orientation for changing a TeqFW application.
-- [Ecosystem](https://teqfw.com/ecosystem.md) — package relationships and progressive composition.
-- [Philosophy](https://teqfw.com/ecosystem/philosophy.md) — architectural principles and machine-interface boundary.
-- [Showcase](https://teqfw.com/showcase.md) — factual platform, plugin, application, and product evidence.
-
-## Task routing
-
-- [Understand a TeqFW application](https://teqfw.com/agent-guide.md) — composition model and architectural inspection order.
-- [Dependency injection and late binding](https://raw.githubusercontent.com/teqfw/di/main/skills/teqfw-di/SKILL.md) — `@teqfw/di` integration guidance.
-- [Application configuration](https://raw.githubusercontent.com/teqfw/cfg/main/skills/teqfw-cfg/SKILL.md) — `@teqfw/cfg` source, loading, and lifecycle guidance.
-- [Lifecycle and CLI functionality](https://raw.githubusercontent.com/teqfw/cli/main/skills/teqfw-cli/SKILL.md) — `@teqfw/cli` host and command guidance.
-- [Persistence and database work](https://raw.githubusercontent.com/teqfw/db/main/skills/teqfw-db/SKILL.md) — `@teqfw/db` infrastructure guidance.
-- [HTTP and web runtime work](https://raw.githubusercontent.com/teqfw/web/main/skills/teqfw-web/SKILL.md) — `@teqfw/web` request-pipeline and server guidance.
+- [TeqFW overview](https://teqfw.com/index.md) — identity, governance, development and runtime boundaries, and package foundation.
+- [Ecosystem](https://teqfw.com/ecosystem.md) — current packages, version-matched skills, and composition examples.
+- [Philosophy](https://teqfw.com/ecosystem/philosophy.md) — architectural principles.
+- [Showcase](https://teqfw.com/showcase.md) — factual software examples and source.
+- [Platform Agent Skill on npm](https://www.npmjs.com/package/@flancer32/skill-teqfw-platform) — public coding-agent onboarding.
+- [Platform agent guide](https://teqfw.com/agent-guide.md) — orientation and package skill routing.
 
 ## Platform packages
 
-- [`@teqfw/di` skill](https://raw.githubusercontent.com/teqfw/di/main/skills/teqfw-di/SKILL.md) — foundational namespace resolution, runtime composition, and late binding.
-- [`@teqfw/log` skill](https://raw.githubusercontent.com/teqfw/log/main/skills/teqfw-log/SKILL.md) — logging infrastructure.
-- [`@teqfw/cfg` skill](https://raw.githubusercontent.com/teqfw/cfg/main/skills/teqfw-cfg/SKILL.md) — application and plugin configuration.
-- [`@teqfw/cli` skill](https://raw.githubusercontent.com/teqfw/cli/main/skills/teqfw-cli/SKILL.md) — Node.js lifecycle and CLI composition.
-- [`@teqfw/db` skill](https://raw.githubusercontent.com/teqfw/db/main/skills/teqfw-db/SKILL.md) — database infrastructure.
-- [`@teqfw/web` skill](https://raw.githubusercontent.com/teqfw/web/main/skills/teqfw-web/SKILL.md) — web and server runtime infrastructure.
+- [`@teqfw/di`](https://github.com/teqfw/di) — required foundation: namespace resolution, dependency container, runtime composition, and late binding.
+- [`@teqfw/log`](https://github.com/teqfw/log) — logging infrastructure.
+- [`@teqfw/cfg`](https://github.com/teqfw/cfg) — application and plugin configuration.
+- [`@teqfw/cli`](https://github.com/teqfw/cli) — Node.js application lifecycle and CLI composition.
+- [`@teqfw/web`](https://github.com/teqfw/web) — web and server runtime infrastructure.
+- [`@teqfw/dem`](https://github.com/teqfw/dem) — data entity management contracts.
+- [`@teqfw/dem-rdb`](https://github.com/teqfw/dem-rdb) — relational database persistence for DEM.
+- [`@teqfw/dem-idb`](https://github.com/teqfw/dem-idb) — IndexedDB persistence for DEM.
+- [`@teqfw/email`](https://github.com/teqfw/email) — email infrastructure.
 
 ## Examples
 
-- [`teq-tmpl`](https://github.com/flancer32/teq-tmpl) — reusable TeqFW plugin functionality.
-- [`teq-cms`](https://github.com/flancer32/teq-cms) — reusable product/plugin composed from TeqFW infrastructure and `teq-tmpl`.
-- [`site_wg`](https://github.com/flancer32/site_wg) — host application using `teq-cms` and powering [wiredgeese.com](https://wiredgeese.com/).
+- [`teq-tmpl`](https://github.com/flancer32/teq-tmpl) — reusable TeqFW functionality.
+- [`teq-cms`](https://github.com/flancer32/teq-cms) — reusable product/plugin built from TeqFW infrastructure and `teq-tmpl`.
+- [`site_wg`](https://github.com/flancer32/site_wg) — host application powering [wiredgeese.com](https://wiredgeese.com/).
 - [`mindstream`](https://github.com/flancer32/mindstream) — structurally different database-backed TeqFW application.
 
-## Optional
+## Related and contact
 
-- [ADSM method](https://teqfw.com/method.md) — related methodology for directing coding-agent work.
+- [ADSM method](https://teqfw.com/method.md) — optional related methodology.
 - [Contacts](https://teqfw.com/contacts.md) — TeqFW contact and formal business details.

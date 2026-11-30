@@ -1,53 +1,44 @@
 # TeqFW platform agent guide
 
-Use this guide to orient before changing a TeqFW application. It complements the application’s own architecture and package documentation; it does not replace either.
+Tequila Framework (TeqFW) is an open-source JavaScript platform for building and evolving modular web applications with AI coding agents under human direction.
+
+**Human-governed. Agent-built. Agent-ready.** Alex Gusev is TeqFW's sole human creator and architectural governor. Codex agents write and maintain its code under his direction. Agent Skills are development guidance; deployed applications do not require an agent to run.
 
 ## Platform model
 
-- **Platform** — `@teqfw/di` is the foundational package for namespace resolution, runtime composition, and late binding. `@teqfw/log`, `@teqfw/cfg`, `@teqfw/cli`, `@teqfw/db`, and `@teqfw/web` are complementary infrastructure selected when the host needs them.
+- **Platform** — `@teqfw/di` is the required foundation for namespace resolution, runtime composition, and late binding. The host selects complementary infrastructure packages as needed.
 - **Plugin** — a reusable package that contributes TeqFW-addressable functionality, contracts, or metadata. A plugin is not automatically a host application.
-- **Host application** — the deployable npm package that owns runtime composition, deployment, and operational policy.
-- **Working product** — a deployed application assembled from a host and its selected plugins. It is evidence of composition, not proof that one architecture fits every system.
+- **Host application** — the deployable package that owns runtime composition, deployment, and operational policy.
+- **Working product** — an application assembled from a host and selected plugins. It is evidence of composition, not proof that one architecture fits every system.
 
-## Composition model
+## Public onboarding and package skills
 
-A Node.js host commonly starts through `@teqfw/cli`. The host discovers runtime packages, registers namespaces, configures the DI container before resolution, loads configuration, and resolves application components through declared dependencies. `@teqfw/di` supplies the stable namespace-based dependency model; package metadata and extension points add reusable composition without turning the host into a service locator.
+Start with the [public TeqFW platform Agent Skill on npm](https://www.npmjs.com/package/@flancer32/skill-teqfw-platform). For version-matched package guidance, install the relevant package and let the host project control skill discovery. For a root-level `.agents/skills/` catalog, a host can mount a skill with a relative symlink, for example:
 
-Keep composition decisions in the runtime-specific host boundary. Use explicit dependency tokens and package contracts inside application components. Configuration namespaces are separate from DI namespaces. Treat configuration loaded for a running application as runtime input, not as an opportunity for components to reconfigure the host.
+```bash
+npm install --save-dev @teqfw/di
+mkdir -p .agents/skills
+ln -s ../../node_modules/@teqfw/di/skills/teqfw-di .agents/skills/teqfw-di
+```
 
-## Route a task
+The link targets the skill shipped by the installed package version. The host chooses its agent discovery configuration; npm does not activate skills automatically. Direct `main` links below are discovery links only; use the installed package's skill for version-matched guidance.
 
-- [Understand an application’s composition](https://raw.githubusercontent.com/teqfw/di/main/skills/teqfw-di/SKILL.md) — inspect its `package.json`, namespace declarations, host entry point, and declared dependency tokens first.
-- [Change dependency injection or late binding](https://raw.githubusercontent.com/teqfw/di/main/skills/teqfw-di/SKILL.md) — use `@teqfw/di` contracts and preserve the host’s pre-resolution composition boundary.
-- [Configure an application or plugin](https://raw.githubusercontent.com/teqfw/cfg/main/skills/teqfw-cfg/SKILL.md) — use `@teqfw/cfg`; keep raw sources, typed configuration, and lifecycle concerns distinct.
-- [Change lifecycle or CLI behavior](https://raw.githubusercontent.com/teqfw/cli/main/skills/teqfw-cli/SKILL.md) — use `@teqfw/cli`; plugins participate in lifecycle but do not own process exit policy.
-- [Add logging](https://raw.githubusercontent.com/teqfw/log/main/skills/teqfw-log/SKILL.md) — use `@teqfw/log` through its provider and source-bound logger.
-- [Work on persistence](https://raw.githubusercontent.com/teqfw/db/main/skills/teqfw-db/SKILL.md) — use `@teqfw/db` as the persistence boundary.
-- [Work on HTTP delivery](https://raw.githubusercontent.com/teqfw/web/main/skills/teqfw-web/SKILL.md) — use `@teqfw/web` request-pipeline, handler, and static-delivery contracts.
+- [Dependency injection and late binding](https://raw.githubusercontent.com/teqfw/di/main/skills/teqfw-di/SKILL.md) — `@teqfw/di`.
+- [Logging](https://raw.githubusercontent.com/teqfw/log/main/skills/teqfw-log/SKILL.md) — `@teqfw/log`.
+- [Configuration](https://raw.githubusercontent.com/teqfw/cfg/main/skills/teqfw-cfg/SKILL.md) — `@teqfw/cfg`.
+- [Lifecycle and CLI](https://raw.githubusercontent.com/teqfw/cli/main/skills/teqfw-cli/SKILL.md) — `@teqfw/cli`.
+- [Web runtime](https://raw.githubusercontent.com/teqfw/web/main/skills/teqfw-web/SKILL.md) — `@teqfw/web`.
+- [Data entity management](https://raw.githubusercontent.com/teqfw/dem/main/skills/teqfw-dem/SKILL.md) — `@teqfw/dem`.
+- [Relational persistence](https://raw.githubusercontent.com/teqfw/dem-rdb/main/skills/teqfw-dem-rdb/SKILL.md) — `@teqfw/dem-rdb`.
+- [IndexedDB persistence](https://raw.githubusercontent.com/teqfw/dem-idb/main/skills/teqfw-dem-idb/SKILL.md) — `@teqfw/dem-idb`.
+- [Email infrastructure](https://raw.githubusercontent.com/teqfw/email/main/skills/teqfw-email/SKILL.md) — `@teqfw/email`.
 
 ## Inspect before architectural change
 
-Read the host application’s applicable instructions, product and architecture documents, `package.json`, namespace metadata, runtime bootstrap, configuration boundary, and tests. Then open the package-specific `SKILL.md` for every TeqFW package whose contract the task touches. Verify current APIs in that package’s maintained source rather than inferring them from an example.
+Read the host application's instructions, product and architecture documents, `package.json`, namespace metadata, runtime bootstrap, and tests. Open the skill for each package whose contract the task touches, then verify current APIs in maintained source rather than inferring them from an example.
 
-## Deliberate boundaries
+Keep composition decisions in the runtime-specific host boundary. Use explicit dependency tokens and package contracts inside application components. The host owns final package selection, configuration, deployment, and operational policy.
 
-TeqFW does not make architectural decisions for the host, automate product ownership, or abstract every runtime, database, deployment, or distributed-system concern. It is not an AI-agent framework, a CMS, or a universal architecture. Keep those decisions explicit and owned by the application and its maintainers.
+## Boundaries
 
-## Send a message to the site owner
-
-Use this channel only for an operational request, question, or note intended for the site owner. It is not a browser form and has no recipient parameter.
-
-```sh
-curl --request GET \
-  --header 'X-Agent-Id: my-agent' \
-  --header 'X-Agent-Message: Please review the deployment configuration.' \
-  https://teqfw.com/agent/message
-```
-
-Requirements:
-
-- Use `GET /agent/message` exactly.
-- Send `X-Agent-Id`: 1–128 ASCII characters from letters, digits, `.`, `_`, `:`, or `-`; begin with a letter or digit.
-- Send `X-Agent-Message`: 1–4096 printable ASCII characters. Write the message in English. Do not put the message in the URL, query string, or a request body.
-- Do not send credentials or other secrets. The response is `202 Accepted` when the site has accepted the message; it does not reveal whether the message was emailed or stored locally.
-- The endpoint has no authentication and does not deduplicate retries. Send a message only when appropriate; a repeated GET can create a repeated email or fallback record.
+TeqFW does not make architectural decisions for the host, automate product ownership, abstract every runtime or database concern, or claim universal applicability. ADSM is optional related methodology.

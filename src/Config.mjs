@@ -57,19 +57,19 @@ function normalizeMetadata(value) {
 }
 
 /**
- * Normalizes the six current platform package records.
+ * Normalizes the nine current platform package records.
  * @param {*} value
  * @returns {Array<object>}
  */
 function normalizePlatform(value) {
-  const expected = ["di", "log", "cfg", "cli", "db", "web"];
-  if (!Array.isArray(value) || value.length !== expected.length) throw new Error("platform must contain six package records");
+  const expected = ["di", "log", "cfg", "cli", "web", "dem", "dem-rdb", "dem-idb", "email"];
+  if (!Array.isArray(value) || value.length !== expected.length) throw new Error("platform must contain nine package records");
   return value.map((item, index) => {
     const record = normalizeFields(item, `platform[${index}]`, ["id", "name", "repository", "role", "skill"]);
     if (record.id !== expected[index]) throw new Error(`platform[${index}].id must be ${expected[index]}`);
     if (!record.repository.startsWith("https://github.com/teqfw/")) throw new Error(`platform[${index}].repository must target a TeqFW GitHub repository`);
     const expectedSkill = `https://raw.githubusercontent.com/teqfw/${record.id}/main/skills/teqfw-${record.id}/SKILL.md`;
-    if (record.skill !== expectedSkill) throw new Error(`platform[${index}].skill must be the canonical version-matched SKILL.md`);
+    if (record.skill !== expectedSkill) throw new Error(`platform[${index}].skill must be the repository skill discovery URL`);
     return record;
   });
 }

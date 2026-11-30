@@ -2,9 +2,13 @@
 
 Server-side rendered public website for [Tequila Framework](https://teqfw.com/).
 
-`teqfw.com` presents TeqFW as an evolving modular JavaScript platform for web applications. Its positioning is **Enterprise architecture. Vanilla JavaScript.**
+`teqfw.com` presents TeqFW as an open-source JavaScript platform for building and evolving modular web applications with AI coding agents under human direction.
 
-TeqFW adapts mature architectural ideas—dependency injection, late binding, runtime composition, namespaces, explicit contracts, lifecycle, configuration, logging, persistence, and web infrastructure—to native JavaScript ES modules. `@teqfw/di` is the foundational plugin; the platform also includes `@teqfw/log`, `@teqfw/cfg`, `@teqfw/cli`, `@teqfw/db`, and `@teqfw/web`.
+**Human-governed. Agent-built. Agent-ready.** Alex Gusev is TeqFW's sole human creator and architectural governor. Codex agents write and maintain its code under his direction. Agent Skills guide development; deployed applications do not require an agent to run. [Alex's website](https://wiredgeese.com/).
+
+TeqFW adapts mature architectural ideas—dependency injection, late binding, runtime composition, namespaces, explicit contracts, lifecycle, configuration, persistence, and web infrastructure—to native JavaScript ES modules. `@teqfw/di` is the required foundation; hosts select the other packages as needed: `@teqfw/log`, `@teqfw/cfg`, `@teqfw/cli`, `@teqfw/web`, `@teqfw/dem`, `@teqfw/dem-rdb`, `@teqfw/dem-idb`, and `@teqfw/email`.
+
+The public consumer entry point for platform-level agent guidance is the [TeqFW Agent Skill on npm](https://www.npmjs.com/package/@flancer32/skill-teqfw-platform). Each package owns its version-matched Agent Skill; hosts control mounting from the installed package version. Repository `main` skill links are discovery routes, not version-matched installation sources.
 
 The primary site structure is:
 

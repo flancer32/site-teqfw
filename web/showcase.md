@@ -5,7 +5,7 @@ The Showcase is inspectable software demonstrating composition and reuse, not an
 ## Platform
 
 - [`@teqfw/di`](https://github.com/teqfw/di) is the foundational plugin for namespace-based dependency resolution, runtime composition, and late binding.
-- [`@teqfw/log`](https://github.com/teqfw/log), [`@teqfw/cfg`](https://github.com/teqfw/cfg), [`@teqfw/cli`](https://github.com/teqfw/cli), [`@teqfw/db`](https://github.com/teqfw/db), and [`@teqfw/web`](https://github.com/teqfw/web) add complementary logging, configuration, lifecycle/CLI, persistence, and web-runtime infrastructure.
+- [`@teqfw/log`](https://github.com/teqfw/log), [`@teqfw/cfg`](https://github.com/teqfw/cfg), [`@teqfw/cli`](https://github.com/teqfw/cli), [`@teqfw/web`](https://github.com/teqfw/web), [`@teqfw/dem`](https://github.com/teqfw/dem), [`@teqfw/dem-rdb`](https://github.com/teqfw/dem-rdb), [`@teqfw/dem-idb`](https://github.com/teqfw/dem-idb), and [`@teqfw/email`](https://github.com/teqfw/email) add complementary infrastructure for logging, configuration, lifecycle, web runtime, data entities, persistence, and email.
 
 ## Reusable plugins
 
@@ -21,4 +21,4 @@ The Showcase is inspectable software demonstrating composition and reuse, not an
 
 - [`mindstream`](https://github.com/flancer32/mindstream) is a structurally different database-backed TeqFW application, available at [`mindstream.app.wiredgeese.com`](https://mindstream.app.wiredgeese.com/).
 
-These artifacts show a composition path, not platform completeness or universal architectural superiority. TeqFW and the Showcase products are developed primarily by coding agents under one human developer’s direction, architectural control, and final responsibility; this is evidence of agent-readiness, not autonomous development.
+These artifacts show a composition path, not platform completeness or universal architectural superiority. TeqFW and Showcase products are developed primarily by coding agents under Alex Gusev's direction, architectural control, and final responsibility; this is evidence of agent-readiness, not autonomous development.

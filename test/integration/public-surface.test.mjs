@@ -21,7 +21,11 @@ test("public machine documents are static files in the web root", () => {
   assert.match(llms, /https:\/\/teqfw\.com\/ecosystem\.md/);
   assert.match(llms, /https:\/\/teqfw\.com\/showcase\.md/);
   assert.match(llms, /https:\/\/teqfw\.com\/agent-guide\.md/);
-  assert.match(llms, /https:\/\/raw\.githubusercontent\.com\/teqfw\/di\/main\/skills\/teqfw-di\/SKILL\.md/);
+  assert.match(llms, /Human-governed\. Agent-built\. Agent-ready\./);
+  assert.match(llms, /https:\/\/www\.npmjs\.com\/package\/@flancer32\/skill-teqfw-platform/);
+  for (const pkg of ["di", "log", "cfg", "cli", "web", "dem", "dem-rdb", "dem-idb", "email"]) {
+    assert.match(llms, new RegExp(`https://github\\.com/teqfw/${pkg}`));
+  }
   assert.doesNotMatch(llms, /demo\/pages/);
   assert.equal(fs.existsSync(new URL("index.html", webRoot)), false);
 
@@ -45,7 +49,10 @@ test("platform agent guide routes architecture work to direct package skills", (
   assert.match(guide, /^# TeqFW platform agent guide/m);
   assert.match(guide, /Host application/);
   assert.match(guide, /Working product/);
-  for (const pkg of ["di", "log", "cfg", "cli", "db", "web"]) {
+  assert.match(guide, /Human-governed\. Agent-built\. Agent-ready\./);
+  assert.match(guide, /deployed applications do not require an agent to run/);
+  assert.match(guide, /https:\/\/www\.npmjs\.com\/package\/@flancer32\/skill-teqfw-platform/);
+  for (const pkg of ["di", "log", "cfg", "cli", "web", "dem", "dem-rdb", "dem-idb", "email"]) {
     assert.match(guide, new RegExp(`https://raw\\.githubusercontent\\.com/teqfw/${pkg}/main/skills/teqfw-${pkg}/SKILL\\.md`));
   }
 });
